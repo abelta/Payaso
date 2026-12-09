@@ -17,7 +17,7 @@ public class PowerUpPickup : MonoBehaviour
 
     public void Initialize(PowerUpEffect effect)
     {
-        effect = effect;
+        this.effect = effect;
         SetupVisuals();
     }
 

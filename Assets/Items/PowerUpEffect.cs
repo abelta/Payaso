@@ -1,11 +1,10 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NewScriptableObjectScript", menuName = "Scriptable Objects/NewScriptableObjectScript")]
-public abstract class NewScriptableObjectScript : ScriptableObject
+public abstract class PowerUpEffect : ScriptableObject
 {
-    public string name;
-    public Sprite animationFrames;
-    public float fps = 10f;
+    public string displayName;
+    public Sprite[] animationFrames;
+    public float framesPerSecond = 10f;
     
     public abstract void Apply(GameObject target);
 }

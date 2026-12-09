@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f090f383e4c970f3b3a434d3091e157, type: 3}
+  m_Name: HealthBoostEffect
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBoostEffect
+  displayName: 
+  animationFrames:
+  - {fileID: -8360364394645556315, guid: 28c338ff0e2c3b9a9ab7f628a3149ed9, type: 3}
+  - {fileID: -396056583478528841, guid: 28c338ff0e2c3b9a9ab7f628a3149ed9, type: 3}
+  - {fileID: 6093931332320516384, guid: 28c338ff0e2c3b9a9ab7f628a3149ed9, type: 3}
+  - {fileID: -4274586913608183435, guid: 28c338ff0e2c3b9a9ab7f628a3149ed9, type: 3}
+  - {fileID: 3053555894835123002, guid: 28c338ff0e2c3b9a9ab7f628a3149ed9, type: 3}
+  framesPerSecond: 10
+  healAmount: 10
