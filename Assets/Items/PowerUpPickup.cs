@@ -4,15 +4,18 @@ using UnityEngine;
 public class PowerUpPickup : MonoBehaviour
 {
     [SerializeField] private PowerUpEffect effect; // Just one single effect
-
+    [SerializeField] private float fallSpeed = 1.5f;
     private SpriteRenderer spriteRenderer;
     private int currentFrame;
     private float timer;
+
+    private Rigidbody2D rigidbody2D;
 
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
         SetupVisuals();
+        this.rigidbody2D = GetComponent<Rigidbody2D>();
     }
 
     public void Initialize(PowerUpEffect effect)
@@ -50,6 +53,11 @@ public class PowerUpPickup : MonoBehaviour
         }
     }
 
+    private void FixedUpdate()
+    {
+        this.rigidbody2D.linearVelocity = Vector2.down * fallSpeed;
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Player")) return;
@@ -59,6 +67,10 @@ public class PowerUpPickup : MonoBehaviour
             effect.Apply(other.gameObject);
         }
 
+        Destroy(gameObject);
+    }
+
+    private void OnBecameInvisible(){
         Destroy(gameObject);
     }
 }

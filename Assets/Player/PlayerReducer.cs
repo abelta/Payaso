@@ -1,0 +1,78 @@
+using UnityEngine;
+
+public enum ActionType
+{
+    MoveInput
+}
+
+// 1. Zero-Allocation Action Struct
+public readonly struct PlayerAction
+{
+    public readonly ActionType Type;
+    public readonly Vector2 MoveVector;
+
+    private PlayerAction(ActionType type, Vector2 moveVector = default)
+    {
+        Type = type;
+        MoveVector = moveVector;
+    }
+
+    public static PlayerAction Move(Vector2 input) => new PlayerAction(ActionType.MoveInput, input);
+}
+
+// 2. Immutable Player State
+public readonly struct PlayerState
+{
+    public readonly Vector2 MoveDirection; // Snapped to 8 directions, normalized
+    public readonly string CurrentAnim;
+
+    public PlayerState(Vector2 moveDirection, string currentAnim)
+    {
+        MoveDirection = moveDirection;
+        CurrentAnim = currentAnim;
+    }
+
+    public static PlayerState Initial => new PlayerState(Vector2.zero, "Idle");
+}
+
+// 3. Pure Reducer
+public static class PlayerReducer
+{
+    public static PlayerState Reduce(PlayerState state, PlayerAction action)
+    {
+        switch (action.Type)
+        {
+            case ActionType.MoveInput:
+                Vector2 snapped8Way = SnapTo8Directions(action.MoveVector);
+                return UpdateAnimation(new PlayerState(
+                    snapped8Way,
+                    state.CurrentAnim
+                ));
+
+            default:
+                return state;
+        }
+    }
+
+    private static Vector2 SnapTo8Directions(Vector2 rawInput)
+    {
+        if (rawInput.sqrMagnitude < 0.01f) return Vector2.zero;
+
+        // Quantize angle to nearest 45 degrees (8 directions)
+        float angle = Mathf.Atan2(rawInput.y, rawInput.x);
+        float octant = Mathf.Round(8f * angle / (2f * Mathf.PI) + 8f) % 8f;
+        float snappedAngle = octant * (Mathf.PI / 4f);
+
+        return new Vector2(Mathf.Cos(snappedAngle), Mathf.Sin(snappedAngle)).normalized;
+    }
+
+    private static PlayerState UpdateAnimation(PlayerState state)
+    {
+        string anim = "Idle";
+        if (state.MoveDirection.x < -0.1f) anim = "MoveLeft";
+        else if (state.MoveDirection.x > 0.1f) anim = "MoveRight";
+        else if (state.MoveDirection.sqrMagnitude > 0.01f) anim = "MoveVertical";
+
+        return new PlayerState(state.MoveDirection, anim);
+    }
+}
