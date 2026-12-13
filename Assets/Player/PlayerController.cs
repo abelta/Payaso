@@ -44,4 +44,9 @@ public class PlayerController : MonoBehaviour
     {
         _animator.Play(_state.CurrentAnim);
     }
+
+    public void OnMove(InputValue value)
+    {
+        Dispatch(PlayerAction.Move(value.Get<Vector2>()));
+    }
 }
