@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(Animator))]
+[RequireComponent(typeof(Rigidbody2D), typeof(Animator), typeof(SpriteRenderer))]
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement")]
@@ -10,12 +10,14 @@ public class PlayerController : MonoBehaviour
     private PlayerState _state = PlayerState.Initial;
     private Rigidbody2D _rb;
     private Animator _animator;
+    private SpriteRenderer _spriteRenderer;
 
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
         _animator = GetComponent<Animator>();
         _rb.gravityScale = 0f;
+        _spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     public void Dispatch(PlayerAction action)
@@ -43,6 +45,7 @@ public class PlayerController : MonoBehaviour
     private void SyncVisuals()
     {
         _animator.Play(_state.CurrentAnim);
+        _spriteRenderer.flipX = _state.Flipped;
     }
 
     public void OnMove(InputValue value)

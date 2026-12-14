@@ -25,14 +25,16 @@ public readonly struct PlayerState
 {
     public readonly Vector2 MoveDirection; // Snapped to 8 directions, normalized
     public readonly string CurrentAnim;
+    public readonly bool Flipped;
 
-    public PlayerState(Vector2 moveDirection, string currentAnim)
+    public PlayerState(Vector2 moveDirection, string currentAnim, bool flipped = false)
     {
         MoveDirection = moveDirection;
         CurrentAnim = currentAnim;
+        Flipped = flipped;
     }
 
-    public static PlayerState Initial => new PlayerState(Vector2.zero, "Idle");
+    public static PlayerState Initial => new PlayerState(Vector2.zero, "Down");
 }
 
 // 3. Pure Reducer
@@ -68,11 +70,23 @@ public static class PlayerReducer
 
     private static PlayerState UpdateAnimation(PlayerState state)
     {
-        string anim = "Idle";
-        if (state.MoveDirection.x < -0.1f) anim = "MoveLeft";
-        else if (state.MoveDirection.x > 0.1f) anim = "MoveRight";
+        string anim = "Down";
+        bool flipped = false;
+
+        if ((Mathf.Abs(state.MoveDirection.x) < 0.1f) && (Mathf.Abs(state.MoveDirection.y) < 0.1f)) {
+            anim = "Down";
+        }
+
+        if (state.MoveDirection.x < -0.1f) {
+            anim = "Side";
+            flipped = true;
+        }
+        else if (state.MoveDirection.x > 0.1f) {
+            anim = "Side";
+            flipped = false;
+        }
         else if (state.MoveDirection.sqrMagnitude > 0.01f) anim = "MoveVertical";
 
-        return new PlayerState(state.MoveDirection, anim);
+        return new PlayerState(state.MoveDirection, anim, flipped);
     }
 }
