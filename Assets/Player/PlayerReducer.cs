@@ -85,7 +85,18 @@ public static class PlayerReducer
             anim = "Side";
             flipped = false;
         }
-        else if (state.MoveDirection.sqrMagnitude > 0.01f) anim = "MoveVertical";
+        
+        if (state.MoveDirection.y > 0.1f) {
+            anim = "Up";
+            
+            if (state.MoveDirection.x > 0.1f) {
+                anim = "UpSide";
+                flipped = false;
+            } else if (state.MoveDirection.x < -0.1f) {
+                anim = "UpSide";
+                flipped = true;
+            }
+        }
 
         return new PlayerState(state.MoveDirection, anim, flipped);
     }
