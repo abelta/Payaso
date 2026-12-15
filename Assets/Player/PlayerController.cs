@@ -12,6 +12,8 @@ public class PlayerController : MonoBehaviour
     private Animator _animator;
     private SpriteRenderer _spriteRenderer;
 
+    public bool HasGlove { get; private set; }
+
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
@@ -52,4 +54,6 @@ public class PlayerController : MonoBehaviour
     {
         Dispatch(PlayerAction.Move(value.Get<Vector2>()));
     }
+
+    public void ActivateGlove() { HasGlove = true; }
 }
