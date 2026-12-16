@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
 
 [RequireComponent(typeof(SpriteRenderer))]
 public class PowerUpPickup : MonoBehaviour
@@ -7,16 +9,23 @@ public class PowerUpPickup : MonoBehaviour
     [SerializeField] private float fallSpeed = 1.5f;
     [SerializeField] private float destroyMargin = 0.5f;
     private SpriteRenderer spriteRenderer;
-    private int currentFrame;
-    private float timer;
 
     private Rigidbody2D rigidbody2D;
+
+    private PlayableGraph playableGraph;
+    private AnimationClipPlayable clipPlayable;
+    private AnimationClip currentClip;
 
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        rigidbody2D = GetComponent<Rigidbody2D>();
         SetupVisuals();
-        this.rigidbody2D = GetComponent<Rigidbody2D>();
+    }
+
+    private void OnDestroy()
+    {
+        DestroyPlayableGraph();
     }
 
     public void Initialize(PowerUpEffect effect)
@@ -27,36 +36,50 @@ public class PowerUpPickup : MonoBehaviour
 
     private void SetupVisuals()
     {
-        if (effect == null) return;
+        DestroyPlayableGraph();
+        currentClip = effect != null ? effect.AnimationClip : null;
+        if (currentClip == null || currentClip.length <= 0f) return;
 
-        currentFrame = 0;
-        timer = 0f;
-
-        if (effect.animationFrames != null && effect.animationFrames.Length > 0)
+        Animator animator = GetComponent<Animator>();
+        if (animator == null)
         {
-            spriteRenderer.sprite = effect.animationFrames[0];
+            animator = gameObject.AddComponent<Animator>();
+        }
+
+        playableGraph = PlayableGraph.Create($"PowerUpPickup_{name}");
+        clipPlayable = AnimationClipPlayable.Create(playableGraph, currentClip);
+        clipPlayable.SetApplyFootIK(false);
+        clipPlayable.SetApplyPlayableIK(false);
+        clipPlayable.SetTime(0d);
+
+        AnimationPlayableOutput output = AnimationPlayableOutput.Create(playableGraph, "Clip", animator);
+        output.SetSourcePlayable(clipPlayable);
+        playableGraph.Play();
+        playableGraph.Evaluate(0f);
+    }
+
+    private void DestroyPlayableGraph()
+    {
+        if (playableGraph.IsValid())
+        {
+            playableGraph.Destroy();
         }
     }
 
     private void Update()
     {
-        UpdateAnimation();
+        LoopClip();
         DestroyIfBelowCamera();
     }
 
-    private void UpdateAnimation()
+    private void LoopClip()
     {
-        if (effect == null || effect.animationFrames == null || effect.animationFrames.Length <= 1)
-            return;
+        if (!playableGraph.IsValid() || currentClip == null || currentClip.length <= 0f) return;
 
-        timer += Time.deltaTime;
-        float frameDuration = 1f / effect.framesPerSecond;
-
-        if (timer >= frameDuration)
+        double time = clipPlayable.GetTime();
+        if (time >= currentClip.length)
         {
-            timer -= frameDuration;
-            currentFrame = (currentFrame + 1) % effect.animationFrames.Length;
-            spriteRenderer.sprite = effect.animationFrames[currentFrame];
+            clipPlayable.SetTime(time % currentClip.length);
         }
     }
 
@@ -74,7 +97,7 @@ public class PowerUpPickup : MonoBehaviour
 
     private void FixedUpdate()
     {
-        this.rigidbody2D.linearVelocity = Vector2.down * fallSpeed;
+        rigidbody2D.linearVelocity = Vector2.down * fallSpeed;
     }
 
     private void OnTriggerEnter2D(Collider2D other)

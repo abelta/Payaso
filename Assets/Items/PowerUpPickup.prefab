@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4534030290639022766}
   - component: {fileID: 2471223087755913361}
   - component: {fileID: -682336858456013713}
+  - component: {fileID: 5069340812015534721}
   m_Layer: 6
   m_Name: PowerUpPickup
   m_TagString: Untagged
@@ -182,3 +183,25 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.51, y: 1.74}
   m_EdgeRadius: 0
+--- !u!95 &5069340812015534721
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 143058324073307513}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 0}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

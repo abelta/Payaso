@@ -2,9 +2,11 @@ using UnityEngine;
 
 public abstract class PowerUpEffect : ScriptableObject
 {
-    public string displayName;
-    public Sprite[] animationFrames;
-    public float framesPerSecond = 10f;
-    
+    [SerializeField] private string displayName;
+    [SerializeField] private AnimationClip animationClip;
+
+    public string DisplayName => displayName;
+    public AnimationClip AnimationClip => animationClip;
+
     public abstract void Apply(GameObject target);
 }

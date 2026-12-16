@@ -13,11 +13,5 @@ MonoBehaviour:
   m_Name: HealthBoostEffect
   m_EditorClassIdentifier: Assembly-CSharp::HealthBoostEffect
   displayName: 
-  animationFrames:
-  - {fileID: -8360364394645556315, guid: 28c338ff0e2c3b9a9ab7f628a3149ed9, type: 3}
-  - {fileID: -396056583478528841, guid: 28c338ff0e2c3b9a9ab7f628a3149ed9, type: 3}
-  - {fileID: 6093931332320516384, guid: 28c338ff0e2c3b9a9ab7f628a3149ed9, type: 3}
-  - {fileID: -4274586913608183435, guid: 28c338ff0e2c3b9a9ab7f628a3149ed9, type: 3}
-  - {fileID: 3053555894835123002, guid: 28c338ff0e2c3b9a9ab7f628a3149ed9, type: 3}
-  framesPerSecond: 10
+  animationClip: {fileID: 7400000, guid: 9a269dde6c9f7f344bd837e91c549aec, type: 2}
   healAmount: 10
