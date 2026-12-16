@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,6 +14,9 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer _spriteRenderer;
 
     public bool HasGlove { get; private set; }
+    public Vector2 FacingDirection => _state.FacingDirection;
+
+    public event Action<Vector2> AttackPerformed;
 
     private void Awake()
     {
@@ -31,6 +35,7 @@ public class PlayerController : MonoBehaviour
         {
             _spriteRenderer.flipX = _state.Flipped;
             _animator.Play($"Punch{_state.FacingSuffix}", 0, 0f);
+            AttackPerformed?.Invoke(_state.FacingDirection);
         }
         else if (_state.CurrentAnim != previousState.CurrentAnim || _state.Flipped != previousState.Flipped)
         {

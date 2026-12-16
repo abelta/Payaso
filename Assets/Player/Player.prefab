@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 3086460065565609003}
   - component: {fileID: 6539285107196322064}
   - component: {fileID: 5192038476152847391}
+  - component: {fileID: 8726351284703928174}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -240,3 +241,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 100
+--- !u!114 &8726351284703928174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 156134116063616890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b3e5f17c2d84a6eb1f0c7a5d2e4b891, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerPunch
+  punchDamage: 10
+  punchReach: 0.75
+  punchSize: {x: 1, y: 1}
+  enemyMask:
+    serializedVersion: 2
+    m_Bits: 0
