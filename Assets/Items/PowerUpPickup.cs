@@ -5,6 +5,7 @@ public class PowerUpPickup : MonoBehaviour
 {
     [SerializeField] private PowerUpEffect effect; // Just one single effect
     [SerializeField] private float fallSpeed = 1.5f;
+    [SerializeField] private float destroyMargin = 0.5f;
     private SpriteRenderer spriteRenderer;
     private int currentFrame;
     private float timer;
@@ -39,6 +40,12 @@ public class PowerUpPickup : MonoBehaviour
 
     private void Update()
     {
+        UpdateAnimation();
+        DestroyIfBelowCamera();
+    }
+
+    private void UpdateAnimation()
+    {
         if (effect == null || effect.animationFrames == null || effect.animationFrames.Length <= 1)
             return;
 
@@ -50,6 +57,18 @@ public class PowerUpPickup : MonoBehaviour
             timer -= frameDuration;
             currentFrame = (currentFrame + 1) % effect.animationFrames.Length;
             spriteRenderer.sprite = effect.animationFrames[currentFrame];
+        }
+    }
+
+    private void DestroyIfBelowCamera()
+    {
+        Camera cam = Camera.main;
+        if (cam == null) return;
+
+        float cameraBottom = cam.ViewportToWorldPoint(new Vector3(0f, 0f, 0f)).y;
+        if (spriteRenderer.bounds.max.y < cameraBottom - destroyMargin)
+        {
+            Destroy(gameObject);
         }
     }
 
@@ -67,10 +86,6 @@ public class PowerUpPickup : MonoBehaviour
             effect.Apply(other.gameObject);
         }
 
-        Destroy(gameObject);
-    }
-
-    private void OnBecameInvisible(){
         Destroy(gameObject);
     }
 }
