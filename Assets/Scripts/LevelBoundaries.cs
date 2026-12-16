@@ -30,11 +30,6 @@ public class LevelBoundaries : MonoBehaviour
 
         FitToCamera();
         BuildSolidWalls();
-
-        Debug.Log($"MinX: {MinX}");
-        Debug.Log($"MaxX: {MaxX}");
-        Debug.Log($"MinY: {MinY}");
-        Debug.Log($"MaxY: {MaxY}");
     }
 
     private void FitToCamera()

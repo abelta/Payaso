@@ -34,10 +34,12 @@ public class PlayerController : MonoBehaviour
     }
 
     // Input System Event
+    /*
     public void OnMove(InputAction.CallbackContext context)
     {
         Dispatch(PlayerAction.Move(context.ReadValue<Vector2>()));
     }
+    */
 
     private void FixedUpdate()
     {
@@ -53,6 +55,12 @@ public class PlayerController : MonoBehaviour
     public void OnMove(InputValue value)
     {
         Dispatch(PlayerAction.Move(value.Get<Vector2>()));
+    }
+
+    public void OnAttack(InputValue value)
+    {
+        Debug.Log("ON ATTACK");
+        Dispatch(PlayerAction.Attack());
     }
 
     public void ActivateGlove() { HasGlove = true; }

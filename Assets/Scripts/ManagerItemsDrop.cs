@@ -41,7 +41,6 @@ public class ManagerItemsDrop : MonoBehaviour
         // Control item drop.
         lastDroped += Time.deltaTime;
         if (lastDroped >= dropSpeed) {
-            Debug.Log("DROPPING");
             lastDroped = 0;
             Instantiate(powerUpPickup, transform.position, Quaternion.identity);
         }

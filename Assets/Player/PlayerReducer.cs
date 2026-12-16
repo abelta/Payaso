@@ -2,7 +2,8 @@ using UnityEngine;
 
 public enum ActionType
 {
-    MoveInput
+    MoveInput,
+    Attack,
 }
 
 // 1. Zero-Allocation Action Struct
@@ -18,6 +19,7 @@ public readonly struct PlayerAction
     }
 
     public static PlayerAction Move(Vector2 input) => new PlayerAction(ActionType.MoveInput, input);
+    public static PlayerAction Attack() => new PlayerAction(ActionType.Attack);
 }
 
 // 2. Immutable Player State
@@ -50,7 +52,12 @@ public static class PlayerReducer
                     snapped8Way,
                     state.CurrentAnim
                 ));
-
+            case ActionType.Attack:
+                Vector2 snapped8Way = state.MoveDirection;
+                return UpdateAnimation(new PlayerState(
+                    snapped8Way,
+                    state.CurrentAnim
+                ));
             default:
                 return state;
         }
@@ -97,6 +104,8 @@ public static class PlayerReducer
                 flipped = true;
             }
         }
+
+
 
         return new PlayerState(state.MoveDirection, anim, flipped);
     }

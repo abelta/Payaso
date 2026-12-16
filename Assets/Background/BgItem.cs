@@ -20,13 +20,10 @@ public class BGItem : MonoBehaviour
     
     void Update()
     {
-        Debug.Log("UPDATE");
-        Debug.Log(transform.position.x);
-        Debug.Log(transform.position.y);
         transform.position = new Vector3(x, transform.position.y + Time.deltaTime * speed, transform.position.z);    
     }
 
     private void OnBecameInvisible(){
-        // Destroy(gameObject);
+        Destroy(gameObject);
     }
 }
