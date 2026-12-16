@@ -3,10 +3,9 @@ using UnityEngine;
 public enum ActionType
 {
     MoveInput,
-    Attack,
+    Attack
 }
 
-// 1. Zero-Allocation Action Struct
 public readonly struct PlayerAction
 {
     public readonly ActionType Type;
@@ -22,24 +21,31 @@ public readonly struct PlayerAction
     public static PlayerAction Attack() => new PlayerAction(ActionType.Attack);
 }
 
-// 2. Immutable Player State
 public readonly struct PlayerState
 {
-    public readonly Vector2 MoveDirection; // Snapped to 8 directions, normalized
+    public readonly Vector2 MoveDirection;
+    public readonly Vector2 FacingDirection;
     public readonly string CurrentAnim;
+    public readonly string FacingSuffix; // "Up", "SideUp", "Side", "SideDown", or "Down"
     public readonly bool Flipped;
 
-    public PlayerState(Vector2 moveDirection, string currentAnim, bool flipped = false)
+    public PlayerState(
+        Vector2 moveDirection,
+        Vector2 facingDirection,
+        string currentAnim,
+        string facingSuffix,
+        bool flipped = false)
     {
         MoveDirection = moveDirection;
+        FacingDirection = facingDirection;
         CurrentAnim = currentAnim;
+        FacingSuffix = facingSuffix;
         Flipped = flipped;
     }
 
-    public static PlayerState Initial => new PlayerState(Vector2.zero, "Down");
+    public static PlayerState Initial => new PlayerState(Vector2.zero, Vector2.down, "Down", "Down");
 }
 
-// 3. Pure Reducer
 public static class PlayerReducer
 {
     public static PlayerState Reduce(PlayerState state, PlayerAction action)
@@ -47,17 +53,19 @@ public static class PlayerReducer
         switch (action.Type)
         {
             case ActionType.MoveInput:
+            {
                 Vector2 snapped8Way = SnapTo8Directions(action.MoveVector);
-                return UpdateAnimation(new PlayerState(
+                Vector2 newFacing = snapped8Way.sqrMagnitude > 0.01f ? snapped8Way : state.FacingDirection;
+
+                return UpdateVisualState(new PlayerState(
                     snapped8Way,
-                    state.CurrentAnim
+                    newFacing,
+                    state.CurrentAnim,
+                    state.FacingSuffix,
+                    state.Flipped
                 ));
-            case ActionType.Attack:
-                Vector2 snapped8Way = state.MoveDirection;
-                return UpdateAnimation(new PlayerState(
-                    snapped8Way,
-                    state.CurrentAnim
-                ));
+            }
+
             default:
                 return state;
         }
@@ -67,7 +75,6 @@ public static class PlayerReducer
     {
         if (rawInput.sqrMagnitude < 0.01f) return Vector2.zero;
 
-        // Quantize angle to nearest 45 degrees (8 directions)
         float angle = Mathf.Atan2(rawInput.y, rawInput.x);
         float octant = Mathf.Round(8f * angle / (2f * Mathf.PI) + 8f) % 8f;
         float snappedAngle = octant * (Mathf.PI / 4f);
@@ -75,38 +82,42 @@ public static class PlayerReducer
         return new Vector2(Mathf.Cos(snappedAngle), Mathf.Sin(snappedAngle)).normalized;
     }
 
-    private static PlayerState UpdateAnimation(PlayerState state)
+    private static PlayerState UpdateVisualState(PlayerState state)
     {
-        string anim = "Down";
+        string suffix = "Down";
         bool flipped = false;
 
-        if ((Mathf.Abs(state.MoveDirection.x) < 0.1f) && (Mathf.Abs(state.MoveDirection.y) < 0.1f)) {
-            anim = "Down";
+        bool hasX = Mathf.Abs(state.FacingDirection.x) > 0.1f;
+        bool isUp = state.FacingDirection.y > 0.1f;
+        bool isDown = state.FacingDirection.y < -0.1f;
+
+        if (hasX)
+        {
+            flipped = state.FacingDirection.x < 0f;
+
+            if (isUp) suffix = "SideUp";
+            else if (isDown) suffix = "SideDown";
+            else suffix = "Side";
+        }
+        else if (isUp)
+        {
+            suffix = "Up";
+        }
+        else
+        {
+            suffix = "Down";
         }
 
-        if (state.MoveDirection.x < -0.1f) {
-            anim = "Side";
-            flipped = true;
-        }
-        else if (state.MoveDirection.x > 0.1f) {
-            anim = "Side";
-            flipped = false;
-        }
-        
-        if (state.MoveDirection.y > 0.1f) {
-            anim = "Up";
-            
-            if (state.MoveDirection.x > 0.1f) {
-                anim = "UpSide";
-                flipped = false;
-            } else if (state.MoveDirection.x < -0.1f) {
-                anim = "UpSide";
-                flipped = true;
-            }
-        }
+        // Keeps your original movement animation names ("Down", "Side", "Up", "UpSide")
+        // Note: If your movement animations also use "SideUp"/"SideDown", you can set moveAnim = suffix instead
+        string moveAnim = state.MoveDirection.sqrMagnitude < 0.01f ? "Down" : suffix;
 
-
-
-        return new PlayerState(state.MoveDirection, anim, flipped);
+        return new PlayerState(
+            state.MoveDirection,
+            state.FacingDirection,
+            moveAnim,
+            suffix,
+            flipped
+        );
     }
 }

@@ -27,29 +27,30 @@ public class PlayerController : MonoBehaviour
         PlayerState previousState = _state;
         _state = PlayerReducer.Reduce(_state, action);
 
-        if (_state.CurrentAnim != previousState.CurrentAnim)
+        if (action.Type == ActionType.Attack)
+        {
+            _spriteRenderer.flipX = _state.Flipped;
+            _animator.Play($"Punch{_state.FacingSuffix}", 0, 0f);
+        }
+        else if (_state.CurrentAnim != previousState.CurrentAnim || _state.Flipped != previousState.Flipped)
         {
             SyncVisuals();
         }
     }
 
-    // Input System Event
-    /*
-    public void OnMove(InputAction.CallbackContext context)
+    private void SyncVisuals()
     {
-        Dispatch(PlayerAction.Move(context.ReadValue<Vector2>()));
+        _spriteRenderer.flipX = _state.Flipped;
+
+        if (!_animator.GetCurrentAnimatorStateInfo(0).IsTag("Punch"))
+        {
+            _animator.Play(_state.CurrentAnim);
+        }
     }
-    */
 
     private void FixedUpdate()
     {
         _rb.linearVelocity = _state.MoveDirection * moveSpeed;
-    }
-
-    private void SyncVisuals()
-    {
-        _animator.Play(_state.CurrentAnim);
-        _spriteRenderer.flipX = _state.Flipped;
     }
 
     public void OnMove(InputValue value)
