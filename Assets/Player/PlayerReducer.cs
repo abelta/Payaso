@@ -108,9 +108,17 @@ public static class PlayerReducer
             suffix = "Down";
         }
 
-        // Keeps your original movement animation names ("Down", "Side", "Up", "UpSide")
-        // Note: If your movement animations also use "SideUp"/"SideDown", you can set moveAnim = suffix instead
-        string moveAnim = state.MoveDirection.sqrMagnitude < 0.01f ? "Down" : suffix;
+        // Movement animations use "UpSide" for diagonals (not "SideUp") and have no "SideDown" clip.
+        string moveAnim = "Down";
+        if (state.MoveDirection.sqrMagnitude >= 0.01f)
+        {
+            switch (suffix)
+            {
+                case "SideUp": moveAnim = "UpSide"; break;
+                case "SideDown": moveAnim = "Side"; break;
+                default: moveAnim = suffix; break;
+            }
+        }
 
         return new PlayerState(
             state.MoveDirection,
