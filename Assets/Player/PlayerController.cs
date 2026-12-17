@@ -14,6 +14,8 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer _spriteRenderer;
 
     public bool HasGlove { get; private set; }
+    public bool HasBaloon { get; private set; }
+    public float Health = 100f;
     public Vector2 FacingDirection => _state.FacingDirection;
 
     public event Action<Vector2> AttackPerformed;
