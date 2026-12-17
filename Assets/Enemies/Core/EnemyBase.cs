@@ -22,7 +22,7 @@ public readonly struct EnemySpawnContext
     }
 }
 
-[RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer))]
+[RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer), typeof(Animator))]
 public class EnemyBase : MonoBehaviour, IDamageable
 {
     [SerializeField] private EnemyDefinition definition;
@@ -32,6 +32,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
     private SpriteRenderer spriteRenderer;
     private IEnemyMovement[] movements;
     private Action<EnemyBase> releaseCallback;
+    private Animator animator;
 
     private Vector2 ricochetVelocity;
     private float stunTimer;
@@ -39,7 +40,8 @@ public class EnemyBase : MonoBehaviour, IDamageable
     private bool isActive;
 
     public EnemyDefinition Definition => definition;
-    public EnemyState State { get; private set; } = EnemyState.Dying;
+    private EnemyState _state = EnemyState.Dying;
+
     public int CurrentHealth { get; private set; }
     public Vector2 DesiredVelocity { get; set; }
     public Transform Target { get; private set; }
@@ -50,11 +52,34 @@ public class EnemyBase : MonoBehaviour, IDamageable
     public event Action<EnemyBase, Vector2> Hit;
     public event Action<EnemyBase> Died;
 
+    public EnemyState State
+    {
+        get => _state;
+        private set
+        {
+            Debug.Log("SET");
+            Debug.Log(value);
+            if (_state == value) return;
+            _state = value;
+            PlayStateAnimation(_state);
+        }
+    }
+
+    private void PlayStateAnimation(EnemyState state)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null) return;
+
+        // Directly converts EnemyState.Active -> "Active", etc.
+        // animator.Play(state.ToString(), 0, 0f);
+        animator.Play(state.ToString());
+    }
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         movements = GetComponents<IEnemyMovement>();
+        animator = GetComponent<Animator>();
 
         rb.gravityScale = 0f;
         rb.constraints = RigidbodyConstraints2D.FreezeRotation;

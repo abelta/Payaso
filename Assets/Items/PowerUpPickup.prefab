@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}
@@ -110,6 +110,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpPickup
   effect: {fileID: 11400000, guid: f3c1a8d2b74e4f3e90a6c5d1e8b2a7f4, type: 2}
   fallSpeed: 5
+  destroyMargin: 0.5
 --- !u!50 &2471223087755913361
 Rigidbody2D:
   serializedVersion: 5

@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDefinition
   displayName: Cotton
   prefab: {fileID: 5295879247883090469, guid: 86721d1b7402ff9ee971574af5577767, type: 3}
-  maxHealth: 3
+  maxHealth: 20
   moveSpeed: 2
   contactDamage: 1
   scoreValue: 10
-  punchRicochetSpeed: 8
+  punchRicochetSpeed: 20
   ricochetStunDuration: 0.5
   spawnFromTop: 0
   spawnMargin: 1

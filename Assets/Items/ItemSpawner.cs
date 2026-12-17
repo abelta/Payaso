@@ -13,6 +13,7 @@ public class ManagerItemsDrop : MonoBehaviour
     [SerializeField] private float speed = 5f;
     [SerializeField] private float dropSpeed = 0.5f;
     [SerializeField] private PowerUpPickup powerUpPickup;
+    [SerializeField] private PowerUpEffect[] availableEffects;
 
     void Awake()
     {
@@ -42,7 +43,9 @@ public class ManagerItemsDrop : MonoBehaviour
         lastDroped += Time.deltaTime;
         if (lastDroped >= dropSpeed) {
             lastDroped = 0;
-            Instantiate(powerUpPickup, transform.position, Quaternion.identity);
+            int randomIndex = Random.Range(0, availableEffects.Length);
+            PowerUpPickup pickup = Instantiate(powerUpPickup, transform.position, Quaternion.identity);
+            pickup.Initialize(availableEffects[randomIndex]);
         }
     }
 }
