@@ -1,28 +1,42 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-[RequireComponent(typeof(PlayerController))]
+[RequireComponent(typeof(Slider))]
 public class HealthBar : MonoBehaviour
 {
-    [SerializeField] private PlayerController playerController;
-    Slider slider;
+    [SerializeField] private PlayerHealth playerHealth;
+    private Slider slider;
 
-    void Awake()
+    private void Awake()
     {
-        playerController = GetComponent<PlayerController>();
         slider = GetComponent<Slider>();
-        slider.maxValue = 100;
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Start()
     {
-        
+        if (playerHealth == null)
+        {
+            playerHealth = FindAnyObjectByType<PlayerHealth>();
+        }
+
+        if (playerHealth == null) return;
+
+        slider.maxValue = playerHealth.Max;
+        slider.value = playerHealth.Current;
+        playerHealth.HealthChanged += OnHealthChanged;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDisable()
     {
-        slider.value = playerController.Health;
+        if (playerHealth != null)
+        {
+            playerHealth.HealthChanged -= OnHealthChanged;
+        }
+    }
+
+    private void OnHealthChanged(float current, float max)
+    {
+        slider.maxValue = max;
+        slider.value = current;
     }
 }

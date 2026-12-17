@@ -3,22 +3,37 @@ using UnityEngine;
 public enum ActionType
 {
     MoveInput,
-    Attack
+    Attack,
+    Hurt,
+    Tick
 }
 
 public readonly struct PlayerAction
 {
     public readonly ActionType Type;
     public readonly Vector2 MoveVector;
+    public readonly float Duration;
+    public readonly bool Flipped;
+    public readonly float DeltaTime;
 
-    private PlayerAction(ActionType type, Vector2 moveVector = default)
+    private PlayerAction(
+        ActionType type,
+        Vector2 moveVector = default,
+        float duration = 0f,
+        bool flipped = false,
+        float deltaTime = 0f)
     {
         Type = type;
         MoveVector = moveVector;
+        Duration = duration;
+        Flipped = flipped;
+        DeltaTime = deltaTime;
     }
 
-    public static PlayerAction Move(Vector2 input) => new PlayerAction(ActionType.MoveInput, input);
+    public static PlayerAction Move(Vector2 input) => new PlayerAction(ActionType.MoveInput, moveVector: input);
     public static PlayerAction Attack() => new PlayerAction(ActionType.Attack);
+    public static PlayerAction Hurt(float duration, bool flipped) => new PlayerAction(ActionType.Hurt, duration: duration, flipped: flipped);
+    public static PlayerAction Tick(float deltaTime) => new PlayerAction(ActionType.Tick, deltaTime: deltaTime);
 }
 
 public readonly struct PlayerState
@@ -28,19 +43,24 @@ public readonly struct PlayerState
     public readonly string CurrentAnim;
     public readonly string FacingSuffix; // "Up", "SideUp", "Side", "SideDown", or "Down"
     public readonly bool Flipped;
+    public readonly float HurtRemaining;
+
+    public bool IsHurt => HurtRemaining > 0f;
 
     public PlayerState(
         Vector2 moveDirection,
         Vector2 facingDirection,
         string currentAnim,
         string facingSuffix,
-        bool flipped = false)
+        bool flipped = false,
+        float hurtRemaining = 0f)
     {
         MoveDirection = moveDirection;
         FacingDirection = facingDirection;
         CurrentAnim = currentAnim;
         FacingSuffix = facingSuffix;
         Flipped = flipped;
+        HurtRemaining = hurtRemaining;
     }
 
     public static PlayerState Initial => new PlayerState(Vector2.zero, Vector2.down, "Down", "Down");
@@ -57,6 +77,19 @@ public static class PlayerReducer
                 Vector2 snapped8Way = SnapTo8Directions(action.MoveVector);
                 Vector2 newFacing = snapped8Way.sqrMagnitude > 0.01f ? snapped8Way : state.FacingDirection;
 
+                if (state.IsHurt)
+                {
+                    // Movement input is buffered while hurt, but the hurt animation and flip stay active.
+                    return new PlayerState(
+                        snapped8Way,
+                        newFacing,
+                        state.CurrentAnim,
+                        state.FacingSuffix,
+                        state.Flipped,
+                        state.HurtRemaining
+                    );
+                }
+
                 return UpdateVisualState(new PlayerState(
                     snapped8Way,
                     newFacing,
@@ -65,6 +98,50 @@ public static class PlayerReducer
                     state.Flipped
                 ));
             }
+
+            case ActionType.Hurt:
+            {
+                return new PlayerState(
+                    state.MoveDirection,
+                    state.FacingDirection,
+                    "Hurt",
+                    state.FacingSuffix,
+                    action.Flipped,
+                    Mathf.Max(0f, action.Duration)
+                );
+            }
+
+            case ActionType.Tick:
+            {
+                if (!state.IsHurt) return state;
+
+                float remaining = state.HurtRemaining - action.DeltaTime;
+                if (remaining > 0f)
+                {
+                    return new PlayerState(
+                        state.MoveDirection,
+                        state.FacingDirection,
+                        state.CurrentAnim,
+                        state.FacingSuffix,
+                        state.Flipped,
+                        remaining
+                    );
+                }
+
+                return UpdateVisualState(new PlayerState(
+                    state.MoveDirection,
+                    state.FacingDirection,
+                    state.CurrentAnim,
+                    state.FacingSuffix,
+                    state.Flipped,
+                    0f
+                ));
+            }
+
+            case ActionType.Attack:
+                // Hurt takes priority over attacking.
+                if (state.IsHurt) return state;
+                return state;
 
             default:
                 return state;
@@ -125,7 +202,8 @@ public static class PlayerReducer
             state.FacingDirection,
             moveAnim,
             suffix,
-            flipped
+            flipped,
+            state.HurtRemaining
         );
     }
 }
