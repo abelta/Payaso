@@ -4,7 +4,10 @@ using UnityEngine;
 public enum EnemyState
 {
     Active,
+    Hurt,
     Stunned,
+    Tackle,
+    Shooting,
     Dying
 }
 
@@ -27,17 +30,26 @@ public class EnemyBase : MonoBehaviour, IDamageable
 {
     [SerializeField] private EnemyDefinition definition;
     [SerializeField] private float despawnMargin = 1f;
+    [SerializeField] private float deathAnimationDelay = 0.1f;
+    [SerializeField] private float hurtAnimationDuration = 0.15f;
+    [SerializeField] private float flipVelocityThreshold = 0.05f;
 
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
     private IEnemyMovement[] movements;
+    private IEnemyOverrideMovement[] overrideMovements;
     private Action<EnemyBase> releaseCallback;
     private Animator animator;
 
     private Vector2 ricochetVelocity;
     private float stunTimer;
+    private float hurtTimer;
     private float activeTime;
+    private float deathTimer;
+    private float shootingTimer;
     private bool isActive;
+    private bool hasFacingOverride;
+    private float facingOverrideX;
 
     public EnemyDefinition Definition => definition;
     private EnemyState _state = EnemyState.Dying;
@@ -47,6 +59,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
     public Transform Target { get; private set; }
     public bool IsAlive => isActive && State != EnemyState.Dying;
     public Vector2 Position => rb != null ? rb.position : (Vector2)transform.position;
+    public float HalfWidth => spriteRenderer != null ? spriteRenderer.bounds.extents.x : 0.5f;
 
     public event Action<EnemyBase> Spawned;
     public event Action<EnemyBase, Vector2> Hit;
@@ -57,8 +70,6 @@ public class EnemyBase : MonoBehaviour, IDamageable
         get => _state;
         private set
         {
-            Debug.Log("SET");
-            Debug.Log(value);
             if (_state == value) return;
             _state = value;
             PlayStateAnimation(_state);
@@ -67,11 +78,25 @@ public class EnemyBase : MonoBehaviour, IDamageable
 
     private void PlayStateAnimation(EnemyState state)
     {
-        if (animator == null || animator.runtimeAnimatorController == null) return;
+        if (TryPlayState(state)) return;
+        if (state == EnemyState.Hurt && TryPlayState(EnemyState.Stunned)) return;
+    }
 
-        // Directly converts EnemyState.Active -> "Active", etc.
-        // animator.Play(state.ToString(), 0, 0f);
-        animator.Play(state.ToString());
+    private bool TryPlayState(EnemyState state)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null) return false;
+
+        int stateHash = Animator.StringToHash(state.ToString());
+        if (!animator.HasState(0, stateHash)) return false;
+
+        animator.Play(stateHash);
+        return true;
+    }
+
+    private bool HasAnimationState(EnemyState state)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null) return false;
+        return animator.HasState(0, Animator.StringToHash(state.ToString()));
     }
 
     private void Awake()
@@ -79,6 +104,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         movements = GetComponents<IEnemyMovement>();
+        overrideMovements = GetComponents<IEnemyOverrideMovement>();
         animator = GetComponent<Animator>();
 
         rb.gravityScale = 0f;
@@ -88,6 +114,22 @@ public class EnemyBase : MonoBehaviour, IDamageable
     public void Configure(EnemyDefinition newDefinition)
     {
         definition = newDefinition;
+    }
+
+    public void SetFacingOverride(float horizontalDirection)
+    {
+        hasFacingOverride = true;
+        facingOverrideX = horizontalDirection;
+    }
+
+    public void TriggerShootingAnimation(float duration)
+    {
+        if (!isActive || State == EnemyState.Dying || State == EnemyState.Hurt || State == EnemyState.Stunned || State == EnemyState.Tackle) return;
+
+        bool restartAnimation = State == EnemyState.Shooting;
+        shootingTimer = Mathf.Max(0.01f, duration);
+        State = EnemyState.Shooting;
+        if (restartAnimation) PlayStateAnimation(EnemyState.Shooting);
     }
 
     public void SetReleaseCallback(Action<EnemyBase> callback)
@@ -108,6 +150,10 @@ public class EnemyBase : MonoBehaviour, IDamageable
         DesiredVelocity = Vector2.zero;
         ricochetVelocity = Vector2.zero;
         stunTimer = 0f;
+        hurtTimer = 0f;
+        deathTimer = 0f;
+        shootingTimer = 0f;
+        hasFacingOverride = false;
 
         transform.position = context.Position;
         rb.position = context.Position;
@@ -116,6 +162,14 @@ public class EnemyBase : MonoBehaviour, IDamageable
         if (movements != null)
         {
             foreach (IEnemyMovement movement in movements)
+            {
+                if (movement != null) movement.ResetMovement(this);
+            }
+        }
+
+        if (overrideMovements != null)
+        {
+            foreach (IEnemyOverrideMovement movement in overrideMovements)
             {
                 if (movement != null) movement.ResetMovement(this);
             }
@@ -130,6 +184,9 @@ public class EnemyBase : MonoBehaviour, IDamageable
         if (!isActive) return;
 
         isActive = false;
+        hurtTimer = 0f;
+        deathTimer = 0f;
+        shootingTimer = 0f;
         State = EnemyState.Dying;
         if (rb != null) rb.linearVelocity = Vector2.zero;
 
@@ -171,18 +228,43 @@ public class EnemyBase : MonoBehaviour, IDamageable
         float speed = definition != null ? definition.PunchRicochetSpeed : 6f;
         float duration = definition != null ? definition.RicochetStunDuration : 0.5f;
 
-        State = EnemyState.Stunned;
+        bool useHurtAnim = hurtAnimationDuration > 0f && HasAnimationState(EnemyState.Hurt);
+        EnemyState nextState = useHurtAnim ? EnemyState.Hurt : EnemyState.Stunned;
+        bool restartAnimation = State == nextState;
+
+        State = nextState;
+        if (restartAnimation) PlayStateAnimation(nextState);
+
+        hurtTimer = useHurtAnim ? hurtAnimationDuration : 0f;
+        shootingTimer = 0f;
         ricochetVelocity = direction * speed;
         stunTimer = Mathf.Max(0.05f, duration);
         rb.linearVelocity = ricochetVelocity;
+        InterruptOverrides();
+    }
+
+    private void InterruptOverrides()
+    {
+        if (overrideMovements == null) return;
+
+        foreach (IEnemyOverrideMovement movement in overrideMovements)
+        {
+            if (movement != null) movement.Interrupt(this);
+        }
     }
 
     private void Die(Vector2 direction)
     {
         State = EnemyState.Dying;
+        hurtTimer = 0f;
+        shootingTimer = 0f;
+        InterruptOverrides();
+        if (rb != null) rb.linearVelocity = Vector2.zero;
         OnDied(direction);
         Died?.Invoke(this);
-        Release();
+
+        deathTimer = Mathf.Max(0f, deathAnimationDelay);
+        if (deathTimer <= 0f) Release();
     }
 
     private void FixedUpdate()
@@ -191,10 +273,31 @@ public class EnemyBase : MonoBehaviour, IDamageable
 
         float dt = Time.fixedDeltaTime;
         bool hasBounds = TryGetSideBounds(out float minX, out float maxX);
-        float halfWidth = spriteRenderer != null ? spriteRenderer.bounds.extents.x : 0.5f;
+        float halfWidth = HalfWidth;
+        hasFacingOverride = false;
 
-        if (State == EnemyState.Stunned)
+        if (State == EnemyState.Shooting)
         {
+            shootingTimer -= dt;
+            if (shootingTimer <= 0f)
+            {
+                shootingTimer = 0f;
+                State = EnemyState.Active;
+            }
+        }
+
+        if (State == EnemyState.Hurt || State == EnemyState.Stunned)
+        {
+            if (State == EnemyState.Hurt)
+            {
+                hurtTimer -= dt;
+                if (hurtTimer <= 0f)
+                {
+                    hurtTimer = 0f;
+                    State = EnemyState.Stunned;
+                }
+            }
+
             stunTimer -= dt;
             if (stunTimer <= 0f)
             {
@@ -223,20 +326,42 @@ public class EnemyBase : MonoBehaviour, IDamageable
                 }
 
                 rb.linearVelocity = ricochetVelocity;
+                ApplyFacing(ricochetVelocity);
                 return;
             }
         }
 
-        DesiredVelocity = Vector2.zero;
-        if (movements != null)
+        IEnemyOverrideMovement activeOverride = null;
+        Vector2 velocity = Vector2.zero;
+
+        if (overrideMovements != null)
         {
-            foreach (IEnemyMovement movement in movements)
+            foreach (IEnemyOverrideMovement movement in overrideMovements)
             {
-                if (movement != null) movement.Tick(this, dt);
+                if (movement != null && movement.TickOverride(this, dt, out Vector2 overrideVelocity))
+                {
+                    activeOverride = movement;
+                    velocity = overrideVelocity;
+                    break;
+                }
             }
         }
 
-        Vector2 velocity = DesiredVelocity;
+        if (activeOverride == null)
+        {
+            DesiredVelocity = Vector2.zero;
+            if (movements != null)
+            {
+                foreach (IEnemyMovement movement in movements)
+                {
+                    if (movement != null) movement.Tick(this, dt);
+                }
+            }
+
+            velocity = DesiredVelocity;
+        }
+
+        bool hitWall = false;
         if (hasBounds && velocity.sqrMagnitude > 0.0001f)
         {
             Vector2 current = rb.position;
@@ -247,21 +372,67 @@ public class EnemyBase : MonoBehaviour, IDamageable
                 velocity.x = 0f;
                 current.x = minX + halfWidth;
                 rb.position = current;
+                hitWall = true;
             }
             else if (predicted.x + halfWidth > maxX)
             {
                 velocity.x = 0f;
                 current.x = maxX - halfWidth;
                 rb.position = current;
+                hitWall = true;
             }
         }
 
+        if (hitWall && activeOverride != null)
+        {
+            activeOverride.Interrupt(this);
+            activeOverride = null;
+            velocity = Vector2.zero;
+        }
+
+        if (activeOverride != null)
+        {
+            if (State == EnemyState.Active || State == EnemyState.Shooting)
+            {
+                shootingTimer = 0f;
+                State = EnemyState.Tackle;
+            }
+        }
+        else if (State == EnemyState.Tackle)
+        {
+            State = EnemyState.Active;
+        }
+
         rb.linearVelocity = velocity;
+        ApplyFacing(velocity);
+    }
+
+    private void ApplyFacing(Vector2 velocity)
+    {
+        if (spriteRenderer == null) return;
+
+        float facingX = hasFacingOverride ? facingOverrideX : velocity.x;
+
+        if (facingX > flipVelocityThreshold)
+        {
+            spriteRenderer.flipX = false;
+        }
+        else if (facingX < -flipVelocityThreshold)
+        {
+            spriteRenderer.flipX = true;
+        }
     }
 
     private void Update()
     {
-        if (!isActive || State == EnemyState.Dying) return;
+        if (!isActive) return;
+
+        if (State == EnemyState.Dying)
+        {
+            deathTimer -= Time.deltaTime;
+            if (deathTimer <= 0f) Release();
+            return;
+        }
 
         activeTime += Time.deltaTime;
         if (activeTime > 0.1f) CheckDespawn();
@@ -293,7 +464,7 @@ public class EnemyBase : MonoBehaviour, IDamageable
         }
     }
 
-    private static bool TryGetSideBounds(out float minX, out float maxX)
+    public static bool TryGetSideBounds(out float minX, out float maxX)
     {
         if (LevelBoundaries.Instance != null)
         {

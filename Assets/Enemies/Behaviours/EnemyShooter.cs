@@ -5,8 +5,10 @@ public class EnemyShooter : MonoBehaviour
 {
     [SerializeField] private EnemyProjectile projectilePrefab;
     [SerializeField] private Transform muzzle;
-    [SerializeField] private float fireInterval = 1.5f;
+    [SerializeField] private float minFireInterval = 0.75f;
+    [SerializeField] private float maxFireInterval = 2f;
     [SerializeField] private float firstShotDelay = 0.5f;
+    [SerializeField] private float shootAnimationDuration = 0.25f;
     [SerializeField] private float projectileSpeed = 4f;
     [SerializeField] private int damage = 1;
     [SerializeField] private bool aimAtTarget = true;
@@ -40,12 +42,21 @@ public class EnemyShooter : MonoBehaviour
     private void Update()
     {
         if (enemy == null || !enemy.IsAlive || projectilePrefab == null) return;
+        if (enemy.State != EnemyState.Active && enemy.State != EnemyState.Shooting) return;
 
         timer -= Time.deltaTime;
         if (timer > 0f) return;
 
-        timer = fireInterval;
+        timer = NextFireInterval();
+        enemy.TriggerShootingAnimation(shootAnimationDuration);
         Fire();
+    }
+
+    private float NextFireInterval()
+    {
+        float min = Mathf.Max(0.01f, Mathf.Min(minFireInterval, maxFireInterval));
+        float max = Mathf.Max(min, Mathf.Max(minFireInterval, maxFireInterval));
+        return Random.Range(min, max);
     }
 
     private void Fire()

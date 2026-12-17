@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 820352186870862347}
   - component: {fileID: 3343606250272650222}
   - component: {fileID: -6968929996887035168}
+  - component: {fileID: 7659271449855694556}
+  - component: {fileID: 5937462810417283654}
   m_Layer: 8
   m_Name: EnemyCotton
   m_TagString: Untagged
@@ -188,3 +190,45 @@ MonoBehaviour:
   speedOverride: 0
   turnSpeed: 180
   initialDirection: {x: 0, y: 1}
+--- !u!95 &7659271449855694556
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5295879247883090469}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 715d8cfbd1a91da418baa5229d133c86, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5937462810417283654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5295879247883090469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e9b5d1c7a4f42d8b6c0e2f8a1d94c67, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTackle
+  tackleRange: 4
+  firstTackleDelay: 1
+  cooldown: 2
+  windupDuration: 0.35
+  tackleSpeed: 8
+  tackleDuration: 0.5
+  aimAtTarget: 1
+  fallbackDirection: {x: 0, y: 1}
