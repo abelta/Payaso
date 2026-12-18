@@ -1,0 +1,795 @@
+fileFormatVersion: 2
+guid: e26d428cbc6847345910163430ac84fc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4593899597929670746
+    second: EvilBall_0
+  - first:
+      213: 2449315005261720273
+    second: EvilBall_1
+  - first:
+      213: 7563509892849110065
+    second: EvilBall_2
+  - first:
+      213: -6944937462932163544
+    second: EvilBall_3
+  - first:
+      213: -2088771810026953531
+    second: EvilBall_4
+  - first:
+      213: -4201449729896907517
+    second: EvilBall_5
+  - first:
+      213: 5084165259701483001
+    second: EvilBall_6
+  - first:
+      213: -7183163518195327365
+    second: EvilBall_7
+  - first:
+      213: -6037019753736517385
+    second: EvilBall_8
+  - first:
+      213: 8201071815644838946
+    second: EvilBall_9
+  - first:
+      213: -8160382498269435715
+    second: EvilBall_10
+  - first:
+      213: 9129880864926238981
+    second: EvilBall_11
+  - first:
+      213: -1058890211300637522
+    second: EvilBall_12
+  - first:
+      213: 8372105528350723303
+    second: EvilBall_13
+  - first:
+      213: 519307222694548390
+    second: EvilBall_14
+  - first:
+      213: -6568022059474843837
+    second: EvilBall_15
+  - first:
+      213: -6504072736905883931
+    second: EvilBall_16
+  - first:
+      213: 4380799985311091928
+    second: EvilBall_17
+  - first:
+      213: 2016094068710554593
+    second: EvilBall_18
+  - first:
+      213: -2818088969530374396
+    second: EvilBall_19
+  - first:
+      213: -3197816212980929882
+    second: EvilBall_20
+  - first:
+      213: 311690222163669829
+    second: EvilBall_21
+  - first:
+      213: -237505109102594485
+    second: EvilBall_22
+  - first:
+      213: 4666194461188017088
+    second: EvilBall_23
+  - first:
+      213: -3121128234894218584
+    second: EvilBall_24
+  - first:
+      213: 1717043646233555290
+    second: EvilBall_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: EvilBall_0
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 629
+        width: 88
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7979bb7a03f30c0800000000000000
+      internalID: -4593899597929670746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_1
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 630
+        width: 93
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1daa8af2507bdf120800000000000000
+      internalID: 2449315005261720273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_2
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 640
+        width: 93
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c8c62ac2cf6f860800000000000000
+      internalID: 7563509892849110065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_3
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 628
+        width: 90
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82430ae5c20ae9f90800000000000000
+      internalID: -6944937462932163544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_4
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 630
+        width: 104
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c46e760b113303e0800000000000000
+      internalID: -2088771810026953531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_5
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 493
+        width: 95
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30d75db1bb371b5c0800000000000000
+      internalID: -4201449729896907517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_6
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 493
+        width: 103
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f573ebdd559e8640800000000000000
+      internalID: 5084165259701483001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_7
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 493
+        width: 88
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e1c6696d6405c90800000000000000
+      internalID: -7183163518195327365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_8
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 502
+        width: 99
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f8c48cf482383ca0800000000000000
+      internalID: -6037019753736517385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_9
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 493
+        width: 84
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22c7afc7d5f00d170800000000000000
+      internalID: 8201071815644838946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_10
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 387
+        width: 88
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db8e5577a5f70ce80800000000000000
+      internalID: -8160382498269435715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_11
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 371
+        width: 80
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5098093464ad3be70800000000000000
+      internalID: 9129880864926238981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_12
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 373
+        width: 101
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea4894b86f01e41f0800000000000000
+      internalID: -1058890211300637522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_13
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 362
+        width: 95
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eccd67ee91bf2470800000000000000
+      internalID: 8372105528350723303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_14
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 383
+        width: 87
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a3d00aea23f43700800000000000000
+      internalID: 519307222694548390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_15
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 270
+        width: 88
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 347821c5cb2b9d4a0800000000000000
+      internalID: -6568022059474843837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_16
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 270
+        width: 80
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ee0c6b4e44ecb5a0800000000000000
+      internalID: -6504072736905883931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_17
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 270
+        width: 83
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc018c406abbcc30800000000000000
+      internalID: 4380799985311091928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_18
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 271
+        width: 87
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ebb34fafda9afb10800000000000000
+      internalID: 2016094068710554593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_19
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 271
+        width: 85
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40702b9530324e8d0800000000000000
+      internalID: -2818088969530374396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_20
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 169
+        width: 121
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aa6948d8131f93d0800000000000000
+      internalID: -3197816212980929882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_21
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 164
+        width: 84
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 543370c0b98535400800000000000000
+      internalID: 311690222163669829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_22
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 164
+        width: 84
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4679939c5634bcf0800000000000000
+      internalID: -237505109102594485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_23
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 164
+        width: 89
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cbc100d327a1c040800000000000000
+      internalID: 4666194461188017088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_24
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 44
+        width: 100
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aa20b428668fa4d0800000000000000
+      internalID: -3121128234894218584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilBall_25
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 26
+        width: 134
+        height: 125
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a51b795591a24d710800000000000000
+      internalID: 1717043646233555290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      EvilBall_0: -4593899597929670746
+      EvilBall_1: 2449315005261720273
+      EvilBall_10: -8160382498269435715
+      EvilBall_11: 9129880864926238981
+      EvilBall_12: -1058890211300637522
+      EvilBall_13: 8372105528350723303
+      EvilBall_14: 519307222694548390
+      EvilBall_15: -6568022059474843837
+      EvilBall_16: -6504072736905883931
+      EvilBall_17: 4380799985311091928
+      EvilBall_18: 2016094068710554593
+      EvilBall_19: -2818088969530374396
+      EvilBall_2: 7563509892849110065
+      EvilBall_20: -3197816212980929882
+      EvilBall_21: 311690222163669829
+      EvilBall_22: -237505109102594485
+      EvilBall_23: 4666194461188017088
+      EvilBall_24: -3121128234894218584
+      EvilBall_25: 1717043646233555290
+      EvilBall_3: -6944937462932163544
+      EvilBall_4: -2088771810026953531
+      EvilBall_5: -4201449729896907517
+      EvilBall_6: 5084165259701483001
+      EvilBall_7: -7183163518195327365
+      EvilBall_8: -6037019753736517385
+      EvilBall_9: 8201071815644838946
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

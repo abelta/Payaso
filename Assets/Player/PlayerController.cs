@@ -106,7 +106,6 @@ public class PlayerController : MonoBehaviour
 
     public void OnAttack(InputValue value)
     {
-        Debug.Log("ON ATTACK");
         Dispatch(PlayerAction.Attack());
     }
 

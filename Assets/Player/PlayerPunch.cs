@@ -5,8 +5,8 @@ using UnityEngine;
 public class PlayerPunch : MonoBehaviour
 {
     [SerializeField] private int punchDamage = 10;
-    [SerializeField] private float punchReach = 0.75f;
-    [SerializeField] private Vector2 punchSize = new Vector2(1f, 1f);
+    [SerializeField] private float punchReach = 0.80f;
+    [SerializeField] private Vector2 punchSize = new Vector2(1.2f, 1.2f);
     [SerializeField] private LayerMask enemyMask;
 
     private PlayerController playerController;

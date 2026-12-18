@@ -1,0 +1,639 @@
+fileFormatVersion: 2
+guid: 224256d7452ae4b428172836f707f3e3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -415882469411415977
+    second: EvilClown_0
+  - first:
+      213: -9062983617206760643
+    second: EvilClown_1
+  - first:
+      213: 677772576446642173
+    second: EvilClown_2
+  - first:
+      213: 2245011502741612198
+    second: EvilClown_3
+  - first:
+      213: -3581698691841925960
+    second: EvilClown_4
+  - first:
+      213: 5894984135951809301
+    second: EvilClown_5
+  - first:
+      213: -8196185736424945551
+    second: EvilClown_6
+  - first:
+      213: -1407632465998311367
+    second: EvilClown_7
+  - first:
+      213: -8819332417116038970
+    second: EvilClown_8
+  - first:
+      213: 1255686403767110068
+    second: EvilClown_9
+  - first:
+      213: -1146989565979554620
+    second: EvilClown_10
+  - first:
+      213: -7084802365402274636
+    second: EvilClown_11
+  - first:
+      213: 7113597970634362705
+    second: EvilClown_12
+  - first:
+      213: -8391810481689177389
+    second: EvilClown_13
+  - first:
+      213: -4686199286404377651
+    second: EvilClown_14
+  - first:
+      213: 3499357600386870324
+    second: EvilClown_15
+  - first:
+      213: -7498823931491860543
+    second: EvilClown_16
+  - first:
+      213: -1692240375868716169
+    second: EvilClown_17
+  - first:
+      213: 6782834992215257341
+    second: EvilClown_18
+  - first:
+      213: -8693536093942426163
+    second: EvilClown_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: EvilClown_0
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 599
+        width: 124
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7589b66f81d7a3af0800000000000000
+      internalID: -415882469411415977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_1
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 599
+        width: 125
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3bc43bfa60d93280800000000000000
+      internalID: -9062983617206760643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_2
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 599
+        width: 124
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df77a99319ee76900800000000000000
+      internalID: 677772576446642173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_3
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 599
+        width: 123
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a664913112e72f10800000000000000
+      internalID: 2245011502741612198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_4
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 454
+        width: 137
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bcd74434004b4ec0800000000000000
+      internalID: -3581698691841925960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_5
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 456
+        width: 135
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51b78f3b6d03fc150800000000000000
+      internalID: 5894984135951809301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_6
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 457
+        width: 134
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178844b7f7c414e80800000000000000
+      internalID: -8196185736424945551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_7
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 458
+        width: 132
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9301dd9eab5177ce0800000000000000
+      internalID: -1407632465998311367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_8
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 309
+        width: 119
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c816b9b4ef6b9580800000000000000
+      internalID: -8819332417116038970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_9
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 308
+        width: 120
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b983dd91281d6110800000000000000
+      internalID: 1255686403767110068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_10
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 307
+        width: 120
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cc85b611131510f0800000000000000
+      internalID: -1146989565979554620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_11
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 308
+        width: 119
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b4a95a19c9bdad90800000000000000
+      internalID: -7084802365402274636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_12
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 176
+        width: 164
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15fc9923aa398b260800000000000000
+      internalID: 7113597970634362705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_13
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 176
+        width: 164
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2548024dc4a8b80800000000000000
+      internalID: -8391810481689177389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_14
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 176
+        width: 164
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc39d2bd39647feb0800000000000000
+      internalID: -4686199286404377651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_15
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 176
+        width: 164
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43c6f197237309030800000000000000
+      internalID: 3499357600386870324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_16
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 23
+        width: 156
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cfba326d53dee790800000000000000
+      internalID: -7498823931491860543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_17
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 23
+        width: 162
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77b85c11854f388e0800000000000000
+      internalID: -1692240375868716169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_18
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 23
+        width: 162
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df074190d78712e50800000000000000
+      internalID: 6782834992215257341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: EvilClown_19
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 23
+        width: 136
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc5568e9bfa5a5780800000000000000
+      internalID: -8693536093942426163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      EvilClown_0: -415882469411415977
+      EvilClown_1: -9062983617206760643
+      EvilClown_10: -1146989565979554620
+      EvilClown_11: -7084802365402274636
+      EvilClown_12: 7113597970634362705
+      EvilClown_13: -8391810481689177389
+      EvilClown_14: -4686199286404377651
+      EvilClown_15: 3499357600386870324
+      EvilClown_16: -7498823931491860543
+      EvilClown_17: -1692240375868716169
+      EvilClown_18: 6782834992215257341
+      EvilClown_19: -8693536093942426163
+      EvilClown_2: 677772576446642173
+      EvilClown_3: 2245011502741612198
+      EvilClown_4: -3581698691841925960
+      EvilClown_5: 5894984135951809301
+      EvilClown_6: -8196185736424945551
+      EvilClown_7: -1407632465998311367
+      EvilClown_8: -8819332417116038970
+      EvilClown_9: 1255686403767110068
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
